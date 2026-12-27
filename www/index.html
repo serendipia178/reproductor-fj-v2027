@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0d">
+<title>FJ Music Universal 4.0</title>
+<style>
+:root{color-scheme:dark;--bg:#080a0c;--panel:#111519;--panel2:#171d22;--line:#283139;--text:#f3f5f6;--muted:#9ba7af;--gold:#ffd22f;--gold2:#b98c00;--green:#67d6a0;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29240e 0,#0b0d0f 42%,var(--bg) 75%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer} .app{max-width:1100px;margin:auto;padding:16px 16px 150px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ffe36b,#d39c00);color:#17130a;display:grid;place-items:center;font-weight:950;font-size:21px;box-shadow:0 5px 18px #d6a50044}.brand h1{font-size:19px;letter-spacing:.04em;margin:0}.brand small{color:var(--muted)}
+.pill{border:1px solid #6d5a19;color:#ffdf66;border-radius:99px;padding:6px 10px;font-size:11px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#1d2020,#111519 65%);border:1px solid #393323;border-radius:22px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"♫";position:absolute;right:18px;top:-24px;font-size:150px;color:#ffd22f0c;font-weight:900}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h2{font-size:clamp(24px,5vw,34px);margin:7px 0}.hero p{color:var(--muted);max-width:650px;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#20272d;color:var(--text);font-weight:700}.btn.primary{background:linear-gradient(180deg,#ffe36b,#e6b900);color:#191507;border:1px solid #ffe36b;box-shadow:0 4px 0 #8e6e00}.btn:active{transform:translateY(2px);box-shadow:none}.btn.small{padding:8px 11px;font-size:13px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panelhead h3{font-size:16px;margin:0}.muted{color:var(--muted)}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{width:100%;background:#090d10;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;margin:4px 0 12px;outline:none}.search:focus{border-color:var(--gold)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tab{background:#171d22;border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);white-space:nowrap}.tab.active{background:#3a3010;color:#ffe16a;border-color:#8e741d}
+.track{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #242c32}.track:last-child{border:0}.art{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#343b40,#171b1e);display:grid;place-items:center;color:var(--gold);font-size:19px}.trackname{font-weight:700;overflow-wrap:anywhere}.trackmeta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.trackactions{display:flex;gap:5px}.iconbtn{width:35px;height:35px;border-radius:10px;background:#20272d;border:1px solid var(--line);color:var(--text);font-size:16px}.iconbtn.fav{color:var(--gold)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty .big{font-size:38px;color:#78631c}.notice{font-size:12px;color:var(--muted);padding:10px 12px;background:#0b1013;border-radius:10px;margin-top:10px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#0d1115f2;backdrop-filter:blur(16px);border-top:1px solid #303941;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}.playerinner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.now{min-width:0}.now strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{color:var(--muted)}.controls{display:flex;align-items:center;gap:8px}.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#17130a;font-size:19px;font-weight:900}.progressrow{max-width:1100px;margin:9px auto 0;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}.progressrow input{flex:1;accent-color:var(--gold);min-width:0}
+dialog{background:#151b20;color:var(--text);border:1px solid var(--line);border-radius:18px;max-width:480px;width:calc(100% - 30px);padding:20px}dialog::backdrop{background:#000b}.formatgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.format{background:#0c1114;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px}.format b{display:block;color:var(--gold)}
+footer{text-align:center;color:#75818a;font-size:11px;margin:22px 0}
+@media(max-width:560px){.app{padding:12px 12px 155px}.hero{padding:18px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.playerinner{grid-template-columns:minmax(0,1fr) auto}.controls{gap:5px}.controls .iconbtn{width:32px}.trackactions .iconbtn{width:32px}}
+.iconbtn.on{outline:2px solid currentColor;outline-offset:2px}
+.timer-panel{position:fixed;right:12px;bottom:96px;z-index:60;background:#0f1b2d;color:#e8f1ff;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:grid;gap:8px;max-width:260px}
+.timer-panel .tp-row{display:flex;flex-wrap:wrap;gap:6px}
+.timer-panel button{background:rgba(255,255,255,.1);color:inherit;border:0;border-radius:999px;padding:7px 11px;font:inherit;cursor:pointer}
+.timer-panel button:hover{background:rgba(255,255,255,.2)}
+.menu-op{position:relative;margin-left:auto}
+.op-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(300px,90vw);background:#0f1b2d;color:#e8f1ff;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:grid;gap:4px}
+.op-item{background:none;color:inherit;border:0;text-align:left;padding:10px 12px;border-radius:10px;font:inherit;cursor:pointer}
+.op-item:hover{background:rgba(255,255,255,.1)}
+.op-sub{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 4px}
+.op-sub button{background:rgba(255,255,255,.1);color:inherit;border:0;border-radius:999px;padding:7px 11px;font:inherit;cursor:pointer}
+.op-sub button:hover{background:rgba(255,255,255,.2)}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px;margin-left:10px;vertical-align:middle}
+.eq i{display:block;width:4px;height:100%;border-radius:2px;background:currentColor;transform:scaleY(.25);transform-origin:bottom}
+.eq.play i{animation:eqb .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.25s}.eq i:nth-child(3){animation-delay:-.5s}.eq i:nth-child(4){animation-delay:-.75s}
+@keyframes eqb{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.eq.play i{animation:none;transform:scaleY(.7)}}
+.pl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin-top:8px;flex-wrap:wrap}
+.pl-row.activa{outline:2px solid currentColor}
+.pl-acc{display:flex;gap:4px}
+.addpanel{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
+.addbox{background:#0f1b2d;color:#e8f1ff;border-radius:16px;padding:16px;width:min(340px,100%);display:grid;gap:8px;border:1px solid rgba(255,255,255,.15)}
+.addbox .btn{text-align:left}
+.addpanel[hidden],.op-menu[hidden],.op-sub[hidden],#listaInfo[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">FJ</div><div><h1>FJ MUSIC UNIVERSAL</h1><small>Tu música, sin fronteras</small></div></div><span class="pill">LOCAL · v1.0</span><div class="menu-op"><button class="iconbtn" id="opBtn" aria-label="Menú" aria-haspopup="true" title="Menú">☰</button>
+<div class="op-menu" id="opMenu" hidden>
+ <button class="op-item" id="opAleatorio" type="button">Reproducción aleatoria: desactivada</button>
+ <button class="op-item" id="opTemporizador" type="button">Temporizador: desactivado</button>
+ <div class="op-sub" id="opTempList" hidden>
+  <button type="button" data-min="5">5 min</button><button type="button" data-min="10">10 min</button><button type="button" data-min="15">15 min</button><button type="button" data-min="30">30 min</button><button type="button" data-min="45">45 min</button><button type="button" data-min="60">60 min</button><button type="button" data-min="fin">Al terminar la canción</button>
+ </div>
+ <button class="op-item" id="opDescargar" type="button">⬇ Descargar esta aplicación</button>
+</div></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Biblioteca musical inteligente</div>
+ <h2>Encuentra. Identifica. Reproduce.</h2>
+ <p>Explora archivos de audio del dispositivo, reconoce sus extensiones y reúne tu música en una sola biblioteca. Sin cuentas ni conexión a Internet.</p>
+ <div class="actions">
+  <button class="btn primary" id="pickFiles">＋ Añadir archivos</button>
+  <button class="btn" id="pickFolder">▣ Explorar carpeta</button>
+  <button class="btn" id="formatsBtn">Formatos reconocidos</button>
+ </div>
+ <input id="fileInput" type="file" accept="audio/*,.mp3,.wma,.wav,.flac,.aac,.m4a,.ogg,.opus,.aiff,.aif,.ape,.alac,.mid,.midi,.amr,.3gp,.ac3,.dts,.dsf,.dff,.wv,.tta,.mp2,.mp1,.caf,.au,.ra,.rm" multiple hidden>
+ <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+</section>
+<div class="stats">
+ <div class="stat"><strong id="totalCount">0</strong><span>Archivos encontrados</span></div>
+ <div class="stat"><strong id="playableCount">0</strong><span>Reproducibles aquí</span></div>
+ <div class="stat"><strong id="otherCount">0</strong><span>Por verificar / no compatibles</span></div>
+</div>
+<section class="panel">
+ <div class="panelhead"><h3>Mi biblioteca</h3><div class="tools"><button class="btn small" id="rescanBtn">↻ Actualizar</button><button class="btn small" id="clearBtn">Vaciar lista</button></div></div>
+ <input class="search" id="search" placeholder="Buscar canción, artista, nombre o extensión…">
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-filter="all">Todos</button><button class="tab" data-filter="playable">Reproducibles</button><button class="tab" data-filter="other">No compatibles</button><button class="tab" data-filter="fav">★ Favoritos</button>
+ </div>
+ <div id="trackList"><div class="empty"><div class="big">♫</div><b>Tu biblioteca está esperando</b><p>Añade archivos o selecciona una carpeta musical para comenzar.</p></div></div>
+ <div class="notice">La exploración solo incluye los archivos o carpetas que selecciones. Android/Chrome no permite que esta página rastree silenciosamente todo el almacenamiento.</div>
+</section>
+<section class="panel" id="listasPanel">
+ <div class="panelhead"><h3>Mis listas</h3></div>
+ <div class="tools"><input id="nuevaLista" class="search" placeholder="Nombre de la nueva lista…"><button class="btn small primary" id="crearLista">＋ Crear lista</button></div>
+ <div id="listasBox"></div>
+ <div id="listaInfo" class="notice" hidden></div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h3>Diagnóstico de formatos</h3><span class="pill">Automático</span></div>
+ <p class="muted" style="font-size:13px;margin:0">FJ Music identifica la extensión y consulta al navegador si declara compatibilidad. La prueba definitiva es intentar reproducir el archivo.</p>
+ <div class="notice" id="diag">Aún no se han analizado archivos.</div>
+</section>
+<footer>FJ Music Universal · Aplicación local · Tus archivos permanecen en tu dispositivo · Las copias guardadas quedan en este navegador</footer>
+</div>
+<div class="player">
+ <div class="playerinner"><div class="now"><strong id="nowTitle">Ninguna canción seleccionada</strong><small id="nowSub">Añade música para comenzar</small><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><div class="controls">
+ <button class="iconbtn" id="prevBtn" aria-label="Anterior">|◀</button><button class="play" id="playBtn" aria-label="Reproducir">▶</button><button class="iconbtn" id="nextBtn" aria-label="Siguiente">▶|</button>
+ </div></div>
+ <div class="progressrow"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span><button class="iconbtn" id="volBtn" title="Silenciar">♪</button></div>
+</div>
+<div id="addPanel" class="addpanel" hidden><div class="addbox"><b>Añadir a una lista</b><div id="addOpts"></div><button class="btn small" id="addNueva">＋ Nueva lista…</button><button class="btn small" id="addCerrar">Cerrar</button></div></div>
+<audio id="audio" preload="metadata"></audio>
+<dialog id="formatsDialog"><h3>Formatos que FJ Music reconoce</h3><p class="muted" style="font-size:13px">Reconocer una extensión no garantiza que el navegador pueda decodificarla.</p><div class="formatgrid" id="formatGrid"></div><p class="notice">WMA, APE, DSF, DFF, WV, TTA y otros formatos pueden necesitar conversión o un motor externo. Esta versión no instala códecs ni convierte archivos.</p><button class="btn primary" id="closeFormats">Cerrar</button></dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), audio=$('audio');
+const known=['mp3','mp2','mp1','wma','asf','wav','wave','flac','aac','m4a','m4b','ogg','oga','opus','aiff','aif','ape','alac','mid','midi','amr','3gp','ac3','dts','dsf','dff','wv','tta','caf','au','ra','rm','mp4','m4v','mka','webm'];
+const mimeMap={mp3:'audio/mpeg',mp2:'audio/mpeg',mp1:'audio/mpeg',wav:'audio/wav',wave:'audio/wav',flac:'audio/flac',aac:'audio/aac',m4a:'audio/mp4',m4b:'audio/mp4',ogg:'audio/ogg; codecs="vorbis"',oga:'audio/ogg',opus:'audio/ogg; codecs="opus"',aiff:'audio/aiff',aif:'audio/aiff',mid:'audio/midi',midi:'audio/midi',amr:'audio/amr',wma:'audio/x-ms-wma',asf:'video/x-ms-asf'};
+const canPlay={}; Object.entries(mimeMap).forEach(([e,m])=>canPlay[e]=!!audio.canPlayType(m));
+let tracks=[],current=-1,filter='all',objectUrls=[];
+const favs=new Set(JSON.parse(localStorage.getItem('fjmu_favs')||'[]'));
+const extOf=n=>(n.split('.').pop()||'').toLowerCase();
+const fmt=s=>{if(!isFinite(s))return'0:00';let m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+String(sec).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addFiles(files){let added=0;for(const f of files){let ext=extOf(f.name);if(!known.includes(ext)&&!f.type.startsWith('audio/'))continue;if(tracks.some(t=>t.name===f.name&&t.size===f.size&&t.lastModified===f.lastModified))continue;let url=URL.createObjectURL(f);objectUrls.push(url);tracks.push({file:f,name:f.name,ext,size:f.size,type:f.type,url,playable:!!canPlay[ext]||!!(f.type&&audio.canPlayType(f.type)),path:f.webkitRelativePath||f.name,lastModified:f.lastModified});guardar(f);added++}render();$('diag').textContent=added?`Se añadieron ${added} archivo(s). Compatibilidad estimada según el navegador; prueba la reproducción para confirmarla.`:'No se añadieron archivos nuevos. Comprueba la selección y sus extensiones.'}
+function render(){let q=$('search').value.trim().toLowerCase();let shown=tracks.map((t,i)=>({...t,i})).filter(t=>(filter==='all'||(filter==='playable'?t.playable:filter==='other'?!t.playable:filter==='fav'?favs.has(t.name):true))&&(!q||(t.name+' '+t.ext+' '+t.path).toLowerCase().includes(q))&&(!listaActiva||listaActiva.pistas.includes(kf(t))));
+$('totalCount').textContent=tracks.length;$('playableCount').textContent=tracks.filter(t=>t.playable).length;$('otherCount').textContent=tracks.filter(t=>!t.playable).length;
+$('trackList').innerHTML=shown.length?shown.map(t=>`<div class="track"><div class="art">${t.playable?'♫':'?'}</div><div><div class="trackname">${esc(t.name)}</div><div class="trackmeta">${esc(t.ext.toUpperCase())} · ${(t.size/1048576).toFixed(2)} MB · ${t.playable?'Compatibilidad probable':'Requiere verificación / otro motor'}</div></div><div class="trackactions"><button class="iconbtn ${favs.has(t.name)?'fav':''}" data-fav="${t.i}" title="Favorito">★</button><button class="iconbtn" data-add="${t.i}" title="Añadir a una lista">＋</button>${listaActiva?`<button class="iconbtn" data-quitar="${t.i}" title="Quitar de esta lista">−</button>`:''}<button class="iconbtn" data-play="${t.i}" title="Reproducir">▶</button></div></div>`).join(''):'<div class="empty"><div class="big">♫</div><b>No hay resultados</b><p>Prueba otra búsqueda o cambia el filtro.</p></div>';
+actualizarListaInfo();
+}
+
+let aleatorio=false, historial=[], temp=null, finTemp=0, pararAlTerminar=false, dbp=null;
+function siguiente(){const p=poolIdx();if(!p.length)return;if(aleatorio){let i;do{i=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&i===current);if(current>=0)historial.push(current);play(i)}else{const k=p.indexOf(current);play(k<0?p[0]:p[(k+1)%p.length])}}
+function anterior(){const p=poolIdx();if(!p.length)return;if(aleatorio){while(historial.length){const h=historial.pop();if(p.includes(h)){play(h);return}}play(p[Math.floor(Math.random()*p.length)]);return}const k=p.indexOf(current);play(k<=0?p[p.length-1]:p[k-1])}
+function pararTemp(){clearInterval(temp);temp=null;finTemp=0;pararAlTerminar=false;$('opTemporizador').textContent='Temporizador: desactivado'}
+function tickTemp(){const r=Math.max(0,finTemp-Date.now()),m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$('opTemporizador').textContent='Temporizador: '+m+':'+String(s).padStart(2,'0');if(r<=0){audio.pause();$('playBtn').textContent='▶';$('diag').textContent='Temporizador: reproducción detenida.';pararTemp()}}
+function iniciarTemp(min){pararTemp();if(min==='fin'){pararAlTerminar=true;$('opTemporizador').textContent='Temporizador: al terminar la canción';$('diag').textContent='Temporizador: se detendrá al terminar la canción actual.'}else{finTemp=Date.now()+min*60000;temp=setInterval(tickTemp,1000);tickTemp()}$('opTempList').hidden=true;$('opMenu').hidden=true}
+function abrirDB(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open('fjmu',1);r.onupgradeneeded=()=>r.result.createObjectStore('pistas',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+function guardar(f){abrirDB().then(db=>{db.transaction('pistas','readwrite').objectStore('pistas').put({id:f.name+'|'+f.size+'|'+f.lastModified,name:f.name,size:f.size,type:f.type,lastModified:f.lastModified,path:f.webkitRelativePath||f.name,blob:f})}).catch(()=>{$('diag').textContent='No se pudo guardar en este dispositivo: la música solo estará disponible en esta sesión.'})}
+function vaciarDB(){abrirDB().then(db=>db.transaction('pistas','readwrite').objectStore('pistas').clear()).catch(()=>{})}
+function cargarGuardadas(){abrirDB().then(db=>new Promise((res,rej)=>{const q=db.transaction('pistas').objectStore('pistas').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})).then(items=>{let n=0;for(const it of items){if(tracks.some(t=>t.name===it.name&&t.size===it.size&&t.lastModified===it.lastModified))continue;const ext=extOf(it.name),url=URL.createObjectURL(it.blob);objectUrls.push(url);tracks.push({file:it.blob,name:it.name,ext,size:it.size,type:it.type,url,playable:!!canPlay[ext]||!!(it.type&&audio.canPlayType(it.type)),path:it.path,lastModified:it.lastModified});n++}if(n){render();$('diag').textContent='Se recuperaron '+n+' archivo(s) guardados en este dispositivo.'}}).catch(()=>{})}
+function pintarAleatorio(){$('opAleatorio').textContent='Reproducción aleatoria: '+(aleatorio?'activada':'desactivada')}
+let ORIGINAL=null;
+document.addEventListener('DOMContentLoaded',()=>{ORIGINAL='<!DOCTYPE html>\n'+document.documentElement.outerHTML});
+function descargarApp(){const texto=ORIGINAL||('<!DOCTYPE html>\n'+document.documentElement.outerHTML);const url=URL.createObjectURL(new Blob([texto],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='reproductor_fj.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('diag').textContent='Descargando reproductor_fj.html…'}
+
+let listas=JSON.parse(localStorage.getItem('fjmu_listas')||'[]'), listaActiva=null, pendingAdd=null;
+const kf=t=>t.name+'|'+t.size+'|'+t.lastModified;
+function guardarListas(){localStorage.setItem('fjmu_listas',JSON.stringify(listas))}
+function poolIdx(){if(!listaActiva)return tracks.map((_,i)=>i);return listaActiva.pistas.map(k=>tracks.findIndex(t=>kf(t)===k)).filter(i=>i>=0)}
+function actualizarListaInfo(){const b=$('listaInfo');if(!listaActiva){b.hidden=true;return}b.hidden=false;b.innerHTML='Viendo la lista: <b>'+esc(listaActiva.nombre)+'</b> · '+poolIdx().length+' de '+listaActiva.pistas.length+' disponibles. <button class="btn small" id="verTodas">Ver biblioteca completa</button>';$('verTodas').onclick=()=>{listaActiva=null;historial=[];render();renderListas()}}
+function renderListas(){const box=$('listasBox');if(!listas.length){box.innerHTML='<p class="muted">Aún no tienes listas. Crea una arriba.</p>';return}box.innerHTML=listas.map(l=>{const disp=l.pistas.filter(k=>tracks.some(t=>kf(t)===k)).length;return `<div class="pl-row ${listaActiva&&listaActiva.id===l.id?'activa':''}"><div><b>${esc(l.nombre)}</b> <small class="muted">· ${disp} disponibles de ${l.pistas.length}</small></div><div class="pl-acc"><button class="iconbtn" data-pl-play="${l.id}" title="Reproducir la lista">▶</button><button class="iconbtn" data-pl-open="${l.id}" title="Ver canciones">Ver</button><button class="iconbtn" data-pl-ren="${l.id}" title="Renombrar">✎</button><button class="iconbtn" data-pl-del="${l.id}" title="Borrar lista">✕</button></div></div>`}).join('')}
+function crearLista(nombre){nombre=(nombre||'').trim();if(!nombre){$('diag').textContent='Escribe un nombre para la lista.';return null}const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nombre,pistas:[]};listas.push(l);guardarListas();renderListas();return l}
+function reproducirLista(l){listaActiva=l;historial=[];render();renderListas();const p=poolIdx();if(!p.length){$('diag').textContent='Esta lista no tiene canciones disponibles en la biblioteca.';return}play(aleatorio?p[Math.floor(Math.random()*p.length)]:p[0])}
+function abrirSelector(i){pendingAdd=i;$('addOpts').innerHTML=listas.length?listas.map(l=>`<button class="btn small" data-add-to="${l.id}">${esc(l.nombre)}</button>`).join(''):'<p class="muted">Aún no tienes listas.</p>';$('addPanel').hidden=false}
+function añadirA(l,i){const k=kf(tracks[i]);if(l.pistas.includes(k)){$('diag').textContent='Esa canción ya está en «'+l.nombre+'».';return}l.pistas.push(k);guardarListas();renderListas();render();$('diag').textContent='Añadida a «'+l.nombre+'».'}
+$('crearLista').onclick=()=>{const l=crearLista($('nuevaLista').value);if(l){$('nuevaLista').value='';$('diag').textContent='Lista creada: '+l.nombre+'.'}};
+$('listasBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.plPlay||b.dataset.plOpen||b.dataset.plRen||b.dataset.plDel;if(!id)return;const l=listas.find(x=>x.id===id);if(!l)return;
+ if(b.dataset.plPlay)reproducirLista(l);
+ else if(b.dataset.plOpen){listaActiva=l;historial=[];render();renderListas();$('trackList').scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.plRen){const n=prompt('Nuevo nombre de la lista:',l.nombre);if(n&&n.trim()){l.nombre=n.trim();guardarListas();renderListas();actualizarListaInfo()}}
+ else if(b.dataset.plDel){if(!confirm('¿Borrar la lista «'+l.nombre+'»? Las canciones no se borran de la biblioteca.'))return;listas=listas.filter(x=>x.id!==id);if(listaActiva&&listaActiva.id===id){listaActiva=null;historial=[];render()}guardarListas();renderListas();actualizarListaInfo()}};
+$('addOpts').onclick=e=>{const b=e.target.closest('[data-add-to]');if(!b||pendingAdd==null)return;const l=listas.find(x=>x.id===b.dataset.addTo);if(l)añadirA(l,pendingAdd);$('addPanel').hidden=true;pendingAdd=null};
+$('addNueva').onclick=()=>{const l=crearLista(prompt('Nombre de la nueva lista:'));if(l&&pendingAdd!=null)añadirA(l,pendingAdd);$('addPanel').hidden=true;pendingAdd=null};
+$('addCerrar').onclick=()=>{$('addPanel').hidden=true;pendingAdd=null};
+function syncEq(){$('eq').classList.toggle('play',!audio.paused)}
+audio.addEventListener('play',syncEq);audio.addEventListener('pause',syncEq);audio.addEventListener('ended',syncEq);
+function play(i){let t=tracks[i];if(!t)return;current=i;audio.src=t.url;audio.play().then(()=>{$('nowTitle').textContent=t.name;$('nowSub').textContent=t.ext.toUpperCase()+' · '+t.path;$('playBtn').textContent='Ⅱ';}).catch(()=>{ $('nowTitle').textContent=t.name;$('nowSub').textContent='El navegador no pudo reproducir este formato. El archivo sigue intacto.';$('playBtn').textContent='▶';$('diag').textContent=`No se pudo decodificar ${t.name}. La extensión ${t.ext.toUpperCase()} está reconocida, pero este navegador no dispone de un decodificador utilizable.`;});}
+function next(delta){if(!tracks.length)return;let i=current<0?0:(current+delta+tracks.length)%tracks.length;play(i)}
+$('pickFiles').onclick=()=>$('fileInput').click();$('pickFolder').onclick=()=>$('folderInput').click();
+$('fileInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('folderInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('search').oninput=render;$('tabs').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()};
+$('trackList').onclick=e=>{let p=e.target.closest('[data-play]'),f=e.target.closest('[data-fav]'),a=e.target.closest('[data-add]'),q=e.target.closest('[data-quitar]');if(p)play(+p.dataset.play);if(f){let n=tracks[+f.dataset.fav].name;favs.has(n)?favs.delete(n):favs.add(n);localStorage.setItem('fjmu_favs',JSON.stringify([...favs]));render()}if(a)abrirSelector(+a.dataset.add);if(q&&listaActiva){let k=kf(tracks[+q.dataset.quitar]);listaActiva.pistas=listaActiva.pistas.filter(x=>x!==k);guardarListas();render();renderListas()}};
+$('playBtn').onclick=()=>{if(current<0){if(tracks.length)play(0);return}if(audio.paused)audio.play().then(()=>$('playBtn').textContent='Ⅱ');else{audio.pause();$('playBtn').textContent='▶'}};
+$('prevBtn').onclick=()=>anterior();$('nextBtn').onclick=()=>siguiente();
+audio.onended=()=>{if(pararAlTerminar){pararAlTerminar=false;audio.pause();$('playBtn').textContent='▶';$('opTemporizador').textContent='Temporizador: desactivado';$('diag').textContent='Temporizador: reproducción detenida al terminar la canción.';return}siguiente()};
+$('opBtn').onclick=e=>{e.stopPropagation();$('opMenu').hidden=!$('opMenu').hidden};
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-op'))$('opMenu').hidden=true});
+$('opAleatorio').onclick=()=>{aleatorio=!aleatorio;pintarAleatorio();if(aleatorio&&(current<0||audio.paused)){const p=poolIdx();if(p.length)play(p[Math.floor(Math.random()*p.length)])}if(!aleatorio)historial=[];$('opMenu').hidden=true};
+$('opTemporizador').onclick=()=>{if(temp||pararAlTerminar){pararTemp();$('diag').textContent='Temporizador cancelado.';$('opMenu').hidden=true;return}$('opTempList').hidden=!$('opTempList').hidden};
+$('opTempList').onclick=e=>{const b=e.target.closest('[data-min]');if(b)iniciarTemp(b.dataset.min==='fin'?'fin':+b.dataset.min)};
+$('opDescargar').onclick=()=>{descargarApp();$('opMenu').hidden=true};
+
+
+audio.ontimeupdate=()=>{if(audio.duration){$('seek').value=Math.round(audio.currentTime/audio.duration*1000);$('currentTime').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration)}};
+$('seek').oninput=()=>{if(audio.duration)audio.currentTime=(+$('seek').value/1000)*audio.duration};
+$('volBtn').onclick=()=>{audio.muted=!audio.muted;$('volBtn').textContent=audio.muted?'×':'♪'};
+$('rescanBtn').onclick=()=>{render();$('diag').textContent='Biblioteca actualizada. Para buscar archivos nuevos, vuelve a seleccionar la carpeta o los archivos: el navegador no permite un escaneo silencioso del almacenamiento.'};
+$('clearBtn').onclick=()=>{if(!confirm('¿Vaciar la biblioteca? Se borrarán las copias guardadas en este navegador. Tus archivos originales no se borran.'))return;audio.pause();tracks=[];current=-1;historial=[];vaciarDB();objectUrls.forEach(URL.revokeObjectURL);objectUrls=[];$('nowTitle').textContent='Ninguna canción seleccionada';$('nowSub').textContent='Añade música para comenzar';$('playBtn').textContent='▶';render()};
+$('formatsBtn').onclick=()=>{$('formatGrid').innerHTML=known.map(e=>`<div class="format"><b>.${e}</b>${canPlay[e]?'El navegador declara compatibilidad':'Reconocido; reproducción no garantizada'}</div>`).join('');$('formatsDialog').showModal()};
+$('closeFormats').onclick=()=>$('formatsDialog').close();
+pintarAleatorio();
+renderListas();
+actualizarListaInfo();
+syncEq();
+cargarGuardadas();
+})();
+</script>
+</body>
+</html>
